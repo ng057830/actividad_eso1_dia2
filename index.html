@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Laboratorio de Divisibilidad — 1º ESO (Día 2)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="wrap">
+    <h1>Laboratorio de Divisibilidad — 1º ESO</h1>
+    <p class="subtitle">Criterios de divisibilidad • Números primos • Factorización • m.c.d. y m.c.m. • Retos rápidos</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="grid">
+
+    <!-- 1) Criterios de divisibilidad -->
+    <article class="card col-6">
+      <h2>1) Criterios de divisibilidad</h2>
+      <div class="row">
+        <label for="div-n">Número:</label>
+        <input id="div-n" type="number" min="0" step="1" value="126" />
+        <button id="div-check" class="btn-accent">Comprobar</button>
+        <button id="div-random" class="btn-ghost">Aleatorio</button>
+        <button id="div-rules" class="btn-ghost">Ver criterios</button>
+      </div>
+      <div id="div-out" class="out" aria-live="polite"></div>
+      <details class="rules">
+        <summary>Guía rápida de criterios</summary>
+        <ul>
+          <li><b>2</b>: último dígito par (0,2,4,6,8).</li>
+          <li><b>3</b>: suma de cifras múltiplo de 3.</li>
+          <li><b>4</b>: las <i>dos</i> últimas cifras forman múltiplo de 4.</li>
+          <li><b>5</b>: acaba en 0 o 5.</li>
+          <li><b>6</b>: divisible por 2 y por 3.</li>
+          <li><b>8</b>: las <i>tres</i> últimas cifras forman múltiplo de 8.</li>
+          <li><b>9</b>: suma de cifras múltiplo de 9.</li>
+          <li><b>10</b>: acaba en 0.</li>
+          <li><b>11</b>: diferencia (suma de posiciones alternas) es múltiplo de 11.</li>
+        </ul>
+      </details>
+    </article>
+
+    <!-- 2) Primos <= 50 (Criba) -->
+    <article class="card col-6">
+      <h2>2) Números primos (≤ 50) — Criba visual</h2>
+      <div class="row">
+        <button id="sieve-reveal" class="btn-accent">Revelar primos</button>
+        <button id="sieve-step" class="btn-ghost">Criba paso a paso</button>
+        <button id="sieve-reset" class="btn-ghost">Reiniciar</button>
+      </div>
+      <div class="note">Tip: haz clic en un número para marcarlo como «creo que es primo». Compáralo luego con la criba.</div>
+      <div id="sieve-grid" class="nums-grid" aria-label="Números del 1 al 50"></div>
+      <div id="sieve-info" class="out small"></div>
+    </article>
+
+    <!-- 3) Factorización + m.c.d. / m.c.m. -->
+    <article class="card col-12">
+      <h2>3) Factorización en primos, divisores, m.c.d. y m.c.m.</h2>
+      <div class="flex-wrap">
+        <div class="subcard">
+          <h3>Factorización y divisores</h3>
+          <div class="row">
+            <label for="fact-n">Número:</label>
+            <input id="fact-n" type="number" min="1" step="1" value="360" />
+            <button id="fact-do" class="btn-accent">Factorizar</button>
+            <button id="fact-random" class="btn-ghost">Aleatorio</button>
+          </div>
+          <div id="fact-out" class="out"></div>
+          <div id="divisors-out" class="out small"></div>
+        </div>
+        <div class="subcard">
+          <h3>m.c.d. y m.c.m. (con factores)</h3>
+          <div class="row">
+            <label for="gcd-a">a:</label><input id="gcd-a" type="number" min="1" step="1" value="84"/>
+            <label for="gcd-b">b:</label><input id="gcd-b" type="number" min="1" step="1" value="126"/>
+            <button id="gcd-go" class="btn-accent">Calcular</button>
+            <button id="gcd-swap" class="btn-ghost">↔</button>
+          </div>
+          <div id="gcd-out" class="out"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4) Retos rápidos -->
+    <article class="card col-12">
+      <h2>4) Retos rápidos (2 minutos)</h2>
+      <div class="row">
+        <button id="challenge-new" class="btn-accent">Nuevo reto</button>
+        <span class="chip">⏱ <span id="challenge-timer">--</span></span>
+      </div>
+      <div id="challenge-q" class="out big"></div>
+      <div class="row">
+        <input id="challenge-ans" type="text" placeholder="Tu respuesta…" />
+        <button id="challenge-ok" class="btn-accent">Comprobar</button>
+        <button id="challenge-hint" class="btn-ghost">Pista</button>
+      </div>
+      <div id="challenge-res" class="out"></div>
+    </article>
+
+  </section>
+</main>
+
+<script src="script.js" defer></script>
+</body>
+</html>
